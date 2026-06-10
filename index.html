@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>JSON to CSV Converter for Etsy Product Data | Smart Column Mapping</title>
+    <meta name="description" content="Convert Etsy product JSON to CSV with smart column mapping. Perfect for Etsy sellers, Shopify migration, and bulk CSV editing. Free browser tool.">
+    <meta name="keywords" content="shopify csv bulk editor, csv to shopify product import, bulk edit shopify csv, shopify seo optimizer, json to csv converter, developer clipboard tool, csv/json tools, shopify sellers, developer tools, for etsy product data">
+    <meta name="author" content="EtsyProductTools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="JSON to CSV Converter for Etsy Product Data">
+    <meta property="og:description" content="Smart column mapping for Etsy product JSON → CSV. Free, fast, private.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f8fafc;
+            color: #0b1b2f;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            padding: 1.5rem 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1e4a7a;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .subhead {
+            color: #2c3e50;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 0.75rem;
+            background: #f0f7ff;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.4;
+        }
+        .tool-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 1rem;
+            border: 1px solid #d1d9e6;
+            border-radius: 16px;
+            font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            background: #ffffff;
+            resize: vertical;
+            transition: 0.2s;
+        }
+        textarea:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        button, .btn-like {
+            background: #1e293b;
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        button:hover {
+            background: #0f172a;
+            transform: scale(0.97);
+        }
+        button.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        button.secondary:hover {
+            background: #cbd5e1;
+        }
+        .preview-area {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 1rem 1rem 0.8rem;
+            border: 1px solid #e2e8f0;
+        }
+        .preview-area h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .csv-output {
+            background: white;
+            border-radius: 12px;
+            padding: 0.8rem;
+            max-height: 280px;
+            overflow: auto;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.8rem;
+            border: 1px solid #d1d9e6;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .placeholder-ad {
+            background: #f9f7f3;
+            border: 1px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .placeholder-ad span {
+            opacity: 0.7;
+        }
+        .affiliate-resource {
+            background: #f1f4f9;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        .affiliate-link {
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.1s;
+        }
+        .affiliate-link:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+        .privacy-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 2rem;
+            margin-top: 0.5rem;
+        }
+        .inline-code {
+            background: #eef2f6;
+            padding: 0.1rem 0.4rem;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+        .smart-badge {
+            background: #3b82f6;
+            color: white;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.5rem; }
+            .flex-row { flex-direction: column; align-items: stretch; }
+            .btn-group { justify-content: stretch; }
+            button { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                📦 JSON → CSV 
+                <span class="badge">for Etsy product data</span>
+                <span class="smart-badge">smart mapping</span>
+            </h1>
+            <div class="subhead">
+                ⚡ Paste Etsy product JSON (or any array of objects). Automatically maps columns, flattens nested fields, and generates a clean CSV. Ideal for Shopify migration, bulk editing, and SEO optimization.
+            </div>
+        </header>
+
+        <div class="tool-grid">
+            <div class="input-area">
+                <label for="jsonInput" style="font-weight: 500; font-size: 0.95rem;">📋 Paste your JSON (array of products)</label>
+                <textarea id="jsonInput" placeholder='[{"title": "Handmade Mug", "price": 24.99, "tags": ["ceramic", "gift"], "variants": [{"color": "blue", "stock": 5}]}]'></textarea>
+                <div class="flex-row">
+                    <div class="btn-group">
+                        <button id="convertBtn">⬇️ Convert to CSV</button>
+                        <button id="sampleBtn" class="secondary">📄 Load sample Etsy data</button>
+                        <button id="copyBtn" class="secondary">📑 Copy CSV</button>
+                    </div>
+                    <span style="font-size:0.8rem; color:#475569;">rows: <span id="rowCount">0</span></span>
+                </div>
+            </div>
+
+            <div class="preview-area">
+                <h3>
+                    <span>📊 CSV preview (first 20 rows)</span>
+                    <span class="smart-badge" style="background:#475569;">column mapping active</span>
+                </h3>
+                <div class="csv-output" id="csvPreview">⬅️ Click "Convert to CSV" or load sample data</div>
+            </div>
+        </div>
+
+        <!-- visible ad placeholder (non-intrusive) -->
+        <div class="placeholder-ad">
+            <span>📢 <strong>Ad space</strong> — Your Etsy tool here</span>
+            <span style="font-size:0.8rem; background:#e2e8f0; padding:0.2rem 0.8rem; border-radius:40px;">sponsored</span>
+        </div>
+
+        <!-- affiliate / resource section -->
+        <div class="affiliate-resource">
+            <span>🔗 <strong>Recommended for Etsy sellers:</strong> Shopify CSV bulk editor &amp; SEO optimizer</span>
+            <a href="#" class="affiliate-link" onclick="reportEvent('affiliate_click', {tool:'shopify-bulk-editor'}); return false;">📦 Try Bulk Edit Pro →</a>
+        </div>
+
+        <!-- privacy note -->
+        <div class="privacy-note">
+            🔒 <strong>Privacy note:</strong> Events may be counted anonymously for product improvement. No personal data collected. 
+            <span style="opacity:0.7;">We use minimal metrics to improve this tool.</span>
+        </div>
+        <div class="footer-meta">
+            <span>⚙️ <span class="inline-code">csv/json tools</span></span>
+            <span>🧑‍💻 <span class="inline-code">developer clipboard tool</span></span>
+            <span>🏷️ <span class="inline-code">for etsy product data</span></span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- privacy & metrics ----------
+            window.ORGANISM_METRICS_ENDPOINT = undefined; // configure in production
+            function reportEvent(name, payload) {
+                if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+                    try {
+                        const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: Date.now() });
+                        fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: body,
+                            keepalive: true
+                        }).catch(() => {});
+                    } catch (e) { /* silently fail */ }
+                }
+            }
+            window.reportEvent = reportEvent;
+
+            // ---------- DOM refs ----------
+            const jsonInput = document.getElementById('jsonInput');
+            const convertBtn = document.getElementById('convertBtn');
+            const sampleBtn = document.getElementById('sampleBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const csvPreview = document.getElementById('csvPreview');
+            const rowCountSpan = document.getElementById('rowCount');
+
+            // ---------- sample Etsy-like data ----------
+            const sampleData = [
+                {
+                    "title": "Vintage Ceramic Mug",
+                    "price": 18.50,
+                    "currency": "USD",
+                    "tags": ["ceramic", "handmade", "vintage"],
+                    "variants": [
+                        { "color": "cream", "stock": 12 },
+                        { "color": "sage", "stock": 7 }
+                    ],
+                    "etsy_listing_id": 123456,
+                    "seo_title": "Handmade Vintage Ceramic Mug – Sage & Cream"
+                },
+                {
+                    "title": "Wool Beanie – Forest Green",
+                    "price": 32.00,
+                    "currency": "USD",
+                    "tags": ["beanie", "wool", "winter"],
+                    "variants": [
+                        { "color": "forest", "stock": 20 }
+                    ],
+                    "etsy_listing_id": 789012,
+                    "seo_title": "Forest Green Wool Beanie | Etsy Winter"
+                },
+                {
+                    "title": "Leather Journal A5",
+                    "price": 24.99,
+                    "currency": "USD",
+                    "tags": ["journal", "leather", "gift"],
+                    "variants": [
+                        { "color": "brown", "stock": 30 },
+                        { "color": "black", "stock": 15 }
+                    ],
+                    "etsy_listing_id": 345678,
+                    "seo_title": "Handmade Leather Journal – A5 Brown/Black"
+                }
+            ];
+
+            // ---------- core converter: smart column mapping + flatten ----------
+            function convertJsonToCsv(jsonArray) {
+                if (!Array.isArray(jsonArray) || jsonArray.length === 0) {
+                    return { csv: '⚠️ No valid data. Provide an array of objects.', columns: [], rowCount: 0 };
+                }
+
+                // 1. collect all keys (including nested keys from objects/arrays? we flatten one level for arrays of primitives, and expand objects with dot notation)
+                const allKeys = new Set();
+                const processedRows = jsonArray.map(item => {
+                    const flat = {};
+                    Object.keys(item).forEach(key => {
+                        const val = item[key];
+                        // if value is array, join if primitive, else try to stringify
+                        if (Array.isArray(val)) {
+                            // check if array of objects -> we will stringify whole array as JSON (to avoid explosion)
+                            const isObjectArray = val.some(v => v !== null && typeof v === 'object');
+                            if (isObjectArray) {
+                                // stringify whole array as JSON string
+                                flat[key] = JSON.stringify(val);
+                            } else {
+                                // primitive array -> join with semicolon
+                                flat[key] = val.join('; ');
+                            }
+                        } else if (val !== null && typeof val === 'object') {
+                            // flatten one level: object -> key.subkey
+                            Object.keys(val).forEach(subkey => {
+                                const subVal = val[subkey];
+                                const compositeKey = `${key}.${subkey}`;
+                                if (Array.isArray(subVal)) {
+                                    flat[compositeKey] = subVal.join('; ');
+                                } else if (subVal !== null && typeof subVal === 'object') {
+                                    flat[compositeKey] = JSON.stringify(subVal);
+                                } else {
+                                    flat[compositeKey] = subVal;
+                                }
+                                allKeys.add(compositeKey);
+                            });
+                            // also keep original key? we skip original object key to avoid duplication, but we can add original as JSON
+                            // we will add original as JSON for reference (optional)
+                            flat[`${key} (raw)`] = JSON.stringify(val);
+                            allKeys.add(`${key} (raw)`);
+                        } else {
+                            flat[key] = val;
+                            allKeys.add(key);
+                        }
+                    });
+                    // add missing keys from allKeys that were not in this item (to keep uniform columns)
+                    // but we need to know all keys across all rows. we'll do after first pass.
+                    return flat;
+                });
+
+                // 2. collect all keys from all processed rows (including nested)
+                const masterKeys = new Set();
+                processedRows.forEach(row => Object.keys(row).forEach(k => masterKeys.add(k)));
+                // also add keys from original allKeys set (for consistency)
+                allKeys.forEach(k => masterKeys.add(k));
+
+                const columns = Array.from(masterKeys).sort();
+                // ensure 'title' and 'price' appear early if present
+                const priority = ['title', 'price', 'etsy_listing_id', 'seo_title', 'tags', 'variants', 'currency'];
+                columns.sort((a, b) => {
+                    const ia = priority.indexOf(a);
+                    const ib = priority.indexOf(b);
+                    if (ia !== -1 && ib !== -1) return ia - ib;
+                    if (ia !== -1) return -1;
+                    if (ib !== -1) return 1;
+                    return a.localeCompare(b);
+                });
+
+                // 3. build CSV rows
+                const headerRow = columns.map(c => `"${c.replace(/"/g, '""')}"`).join(',');
+                const dataRows = processedRows.map(row => {
+                    return columns.map(col => {
+                        let val = row[col];
+                        if (val === undefined || val === null) return '""';
+                        const strVal = String(val);
+                        // escape double quotes
+                        return `"${strVal.replace(/"/g, '""')}"`;
+                    }).join(',');
+                });
+
+                const csv = [headerRow, ...dataRows].join('\n');
+                return { csv, columns, rowCount: dataRows.length };
+            }
+
+            // ---------- render preview (max 20 rows) ----------
+            function renderPreview(csv, rowCount) {
+                if (!csv) {
+                    csvPreview.textContent = '⬅️ Click "Convert to CSV" or load sample data';
+                    rowCountSpan.textContent = '0';
+                    return;
+                }
+                const lines = csv.split('\n');
+                const previewLines = lines.slice(0, 21); // header + 20 data rows
+                csvPreview.textContent = previewLines.join('\n');
+                rowCountSpan.textContent = rowCount || (lines.length > 1 ? lines.length - 1 : 0);
+            }
+
+            // ---------- main convert handler ----------
+            function performConversion() {
+                let raw = jsonInput.value.trim();
+                if (!raw) {
+                    csvPreview.textContent = '⚠️ Please paste JSON data first.';
+                    rowCountSpan.textContent = '0';
+                    reportEvent('convert_empty', {});
+                    return;
+                }
+                let parsed;
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    csvPreview.textContent = '❌ Invalid JSON. Please check syntax.';
+                    rowCountSpan.textContent = '0';
+                    reportEvent('convert_error', { error: 'parse_fail' });
+                    return;
+                }
+                // ensure array
+                if (!Array.isArray(parsed)) {
+                    // try wrap single object
+                    if (typeof parsed === 'object' && parsed !== null) {
+                        parsed = [parsed];
+                    } else {
+                        csvPreview.textContent = '❌ JSON must be an array of objects (or a single object).';
+                        rowCountSpan.textContent = '0';
+                        reportEvent('convert_error', { error: 'not_array' });
+                        return;
+                    }
+                }
+                if (parsed.length === 0) {
+                    csvPreview.textContent = '⚠️ Array is empty. Nothing to convert.';
+                    rowCountSpan.textContent = '0';
+                    reportEvent('convert_empty_array', {});
+                    return;
+                }
+
+                const result = convertJsonToCsv(parsed);
+                renderPreview(result.csv, result.rowCount);
+                // store csv in data attribute for copy
+                convertBtn.dataset.csv = result.csv;
+                reportEvent('convert_success', { rowCount: result.rowCount, columns: result.columns.length });
+            }
+
+            // ---------- load sample ----------
+            function loadSample() {
+                jsonInput.value = JSON.stringify(sampleData, null, 2);
+                performConversion();
+                reportEvent('load_sample', {});
+            }
+
+            // ---------- copy CSV ----------
+            function copyCsv() {
+                const csv = convertBtn.dataset.csv;
+                if (!csv) {
+                    alert('No CSV generated yet. Click "Convert to CSV" first.');
+                    return;
+                }
+                navigator.clipboard.writeText(csv).then(() => {
+                    alert('✅ CSV copied to clipboard!');
+                    reportEvent('copy_csv', { length: csv.length });
+                }).catch(() => {
+                    alert('⚠️ Could not copy. Select and copy manually.');
+                });
+            }
+
+            // ---------- event listeners ----------
+            convertBtn.addEventListener('click', performConversion);
+            sampleBtn.addEventListener('click', loadSample);
+            copyBtn.addEventListener('click', copyCsv);
+
+            // initial: run sample on load to show tool works
+            window.addEventListener('load', function() {
+                loadSample();
+                reportEvent('page_load', { tool: 'etsy-json-to-csv' });
+            });
+
+            // also allow convert on Ctrl+Enter in textarea
+            jsonInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    performConversion();
+                }
+            });
+
+            // expose reportEvent globally
+            window.reportEvent = reportEvent;
+        })();
+    </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
